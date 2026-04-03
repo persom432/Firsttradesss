@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Introduction - FIRSTTRADES</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .intro-form {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 120px 20px 80px;
+        }
+
+        .intro-container {
+            max-width: 900px;
+            width: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 3rem;
+        }
+
+        .intro-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .intro-header p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .account-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .step-circle.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .step-circle.completed {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 3px;
+            background: #e9ecef;
+            margin: 0 0.5rem;
+        }
+
+        .step-line.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .step-line.completed {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tutorial-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tutorial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .tutorial-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tutorial-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .tutorial-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .welcome-message p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .start-trading-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .start-trading-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(39, 174, 96, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .intro-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .intro-header h1 {
+                font-size: 2rem;
+            }
+
+            .tutorial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-indicator {
+                margin-bottom: 2rem;
+            }
+
+            .step-line {
+                width: 25px;
+            }
+
+            .tutorial-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">FIRSTTRADES</div>
+            <ul>
+                <li><a href="broker.html#home">Home</a></li>
+                <li><a href="broker.html#features">Features</a></li>
+                <li><a href="broker.html#stats">Statistics</a></li>
+                <li><a href="broker.html#about">About</a></li>
+                <li><a href="broker.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="intro-form">
+        <div class="intro-container">
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="step-circle completed">1</div>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">2</div>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">3</div>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">4</div>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle active">5</div>
+                </div>
+            </div>
+
+            <div class="intro-header">
+                <div class="account-type-badge" id="accountTypeBadge">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                <h1>Welcome to FIRSTTRADES!</h1>
+                <p>Let's take a quick tour of your trading platform</p>
+            </div>
+
+            <div class="welcome-message">
+                <h2>🎉 Account Setup Complete!</h2>
+                <p>Congratulations! Your account has been successfully created and verified. You're now ready to start your trading journey with FIRSTTRADES.</p>
+            </div>
+
+            <div class="tutorial-grid">
+                <div class="tutorial-card">
+                    <span class="tutorial-icon">📊</span>
+                    <div class="tutorial-title">Market Dashboard</div>
+                    <div class="tutorial-description">Monitor real-time market data, trending stocks, and economic indicators all in one comprehensive dashboard.</div>
+                </div>
+
+                <div class="tutorial-card">
+                    <span class="tutorial-icon">📈</span>
+                    <div class="tutorial-title">Trading Charts</div>
+                    <div class="tutorial-description">Advanced charting tools with technical indicators, drawing tools, and multiple timeframes for detailed analysis.</div>
+                </div>
+
+                <div class="tutorial-card">
+                    <span class="tutorial-icon">💼</span>
+                    <div class="tutorial-title">Portfolio</div>
+                    <div class="tutorial-description">Track your investments, view performance metrics, and manage your positions with detailed portfolio analytics.</div>
+                </div>
+
+                <div class="tutorial-card">
+                    <span class="tutorial-icon">⚡</span>
+                    <div class="tutorial-title">Buy/Sell Panel</div>
+                    <div class="tutorial-description">Execute trades quickly with our intuitive order panel supporting market, limit, and stop orders.</div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+                <button class="start-trading-btn" onclick="startTrading()">
+                    Start Trading Now
+                </button>
+                <button class="start-trading-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="fundWallet()">
+                    Fund Wallet
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load account type from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const accountType = localStorage.getItem('selectedAccountType');
+            const badge = document.getElementById('accountTypeBadge');
+
+            if (accountType) {
+                const typeText = accountType.charAt(0).toUpperCase() + accountType.slice(1);
+                badge.textContent = `${typeText} Account`;
+                badge.style.display = 'inline-block';
+            }
+        });
+
+        function startTrading() {
+            // Mark platform introduction as completed
+            const introData = {
+                completed: true,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('platformIntroData', JSON.stringify(introData));
+
+            // Redirect to trading dashboard
+            window.location.href = 'trading-dashboard.html';
+        }
+
+        function fundWallet() {
+            window.location.href = 'step5.html';
+        }
+    </script>
+</body>
+</html>

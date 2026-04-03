@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Account Type - FIRSTTRADES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .account-selection {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Market Ticker Styles */
+        .market-ticker {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            padding: 12px 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .ticker-container {
+            display: flex;
+            animation: scroll-left 30s linear infinite;
+            gap: 3rem;
+            padding: 0 20px;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            white-space: nowrap;
+            color: #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        .ticker-symbol {
+            font-weight: 600;
+            min-width: 60px;
+            color: #f3f4f6;
+            letter-spacing: 0.5px;
+        }
+
+        .ticker-price {
+            color: #10b981;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .ticker-change {
+            color: #10b981;
+            font-weight: 500;
+            min-width: 70px;
+        }
+
+        /* AI Chatbot Styles */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-button {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 10px 28px rgba(79, 70, 229, 0.25);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: white;
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 14px 40px rgba(79, 70, 229, 0.35);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 360px;
+            height: 520px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            display: none;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        .chatbot-window.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.15);
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 11px 16px;
+            border-radius: 14px;
+            max-width: 85%;
+            line-height: 1.5;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .message.bot {
+            background: #f3f4f6;
+            align-self: flex-start;
+            color: #374151;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            align-self: flex-end;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .chatbot-input {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            color: #374151;
+            background: white;
+        }
+
+        .chatbot-input input::placeholder {
+            color: #9ca3af;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+            background: white;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+.chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Recommendation Badge */
+        .recommendation-badge {
+            position: absolute;
+            top: 20px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: slideInLeft 0.6s ease;
+            left: 20px;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Enhanced account option */
+
+        .selection-container {
+            max-width: 880px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.05);
+            padding: 4rem 3.5rem;
+            text-align: center;
+        }
+
+        .selection-container h1 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            font-size: 2.8rem;
+            color: #111827;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .selection-container p {
+            font-size: 1.05rem;
+            color: #6b7280;
+            margin-bottom: 3.5rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .account-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .account-option {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 2.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .account-option:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+            border-color: #4f46e5;
+        }
+
+        .account-option.selected {
+            border-color: #4f46e5;
+            background: #f5f3ff;
+            box-shadow: 0 24px 48px rgba(79, 70, 229, 0.18);
+            transform: scale(1.03);
+        }
+
+        .account-option.selected::before {
+            transform: scaleX(1);
+        }
+
+        /* Account info badge */
+        .account-info-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .account-option:hover .account-info-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .account-option.selected .account-info-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .account-option h3 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            font-size: 1.35rem;
+            color: #111827;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .account-option p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .account-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .account-option:hover .account-icon,
+        .account-option.selected .account-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .account-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .account-option.selected .account-details {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-item {
+            text-align: left;
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-item::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid #e5e7eb;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: none;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .selection-container {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .selection-container h1 {
+                font-size: 2.2rem;
+            }
+
+            .account-options {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .account-option {
+                padding: 2rem 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .btn, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Real-time Market Ticker -->
+    <div class="market-ticker">
+        <div class="ticker-container">
+            <div class="ticker-item">
+                <span class="ticker-symbol">AAPL</span>
+                <span class="ticker-price">$175.23</span>
+                <span class="ticker-change">+2.45%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-symbol">GOOGL</span>
+                <span class="ticker-price">$2,834.12</span>
+                <span class="ticker-change">+1.87%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-symbol">MSFT</span>
+                <span class="ticker-price">$335.67</span>
+                <span class="ticker-change">+3.12%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-symbol">TSLA</span>
+                <span class="ticker-price">$248.90</span>
+                <span class="ticker-change">+2.87%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-symbol">NVDA</span>
+                <span class="ticker-price">$875.43</span>
+                <span class="ticker-change">+4.56%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-symbol">AMZN</span>
+                <span class="ticker-price">$3,245.80</span>
+                <span class="ticker-change">+2.34%</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">FIRSTTRADES</div>
+            <ul>
+                <li><a href="broker.html#home">Home</a></li>
+                <li><a href="broker.html#features">Features</a></li>
+                <li><a href="broker.html#stats">Statistics</a></li>
+                <li><a href="broker.html#about">About</a></li>
+                <li><a href="broker.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- AI Chatbot Widget -->
+    <div class="ai-chatbot">
+        <button class="chatbot-button" onclick="toggleChatbot()" title="AI Assistant">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>🤖 AI Assistant</h3>
+                <button class="close-chatbot" onclick="toggleChatbot()">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    Welcome to FIRSTTRADES. I'm your AI assistant here to help you find the account that best matches your investment objectives.
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." onkeypress="handleChatInput(event)">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <section class="account-selection">
+        <div class="recommendation-badge" id="recBadge">
+            🎯 AI Recommended
+        </div>
+
+        <div class="selection-container">
+            <h1>Choose Your Account Type</h1>
+            <p>Select the account type that best fits your trading needs. You can change this later in your account settings.</p>
+
+            <div class="account-options">
+                <div class="account-option" data-type="individual" onclick="selectAccount(event)">
+                    <div class="account-info-badge">For Individuals</div>
+                    <span class="account-icon">👤</span>
+                    <h3>Individual Account</h3>
+                    <p>Tailored for personal investors seeking direct market access with institutional-grade tools and real-time analytics.</p>
+                    <div class="account-details">
+                        <div class="detail-item">Zero minimum balance requirement</div>
+                        <div class="detail-item">Real-time market data & analytics</div>
+                        <div class="detail-item">Premium 24/7 support</div>
+                    </div>
+                </div>
+
+                <div class="account-option" data-type="business" onclick="selectAccount(event)">
+                    <div class="account-info-badge">For Institutions</div>
+                    <span class="account-icon">🏢</span>
+                    <h3>Business Account</h3>
+                    <p>Engineered for businesses and institutions requiring advanced infrastructure, elevated trading capacity, and strategic support.</p>
+                    <div class="account-details">
+                        <div class="detail-item">Enhanced trading capacity</div>
+                        <div class="detail-item">API access & integration</div>
+                        <div class="detail-item">Dedicated account manager</div>
+                    </div>
+                </div>
+
+                <div class="account-option" data-type="demo" onclick="selectAccount(event)">
+                    <div class="account-info-badge">Practice Risk-Free</div>
+                    <span class="account-icon">🎯</span>
+                    <h3>Demo Account</h3>
+                    <p>A comprehensive learning environment with simulated trading and full feature access to master investing strategies.</p>
+                    <div class="account-details">
+                        <div class="detail-item">$100,000 virtual balance</div>
+                        <div class="detail-item">Full suite of features</div>
+                        <div class="detail-item">No real capital required</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goBack()">Back</button>
+                <button class="btn" id="continueBtn" disabled onclick="continueToNext()">Continue</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let selectedAccountType = null;
+        let chatbotActive = false;
+
+        // AI Chatbot responses
+        const aiResponses = {
+            'hello': 'Welcome to FIRSTTRADES. How can I help you select the perfect account today?',
+            'beginner': 'I recommend the Individual Account—designed for those entering the market with no minimum requirements and comprehensive market access. 📈',
+            'professional': 'The Business Account is ideal for established traders and institutions. It offers elevated trading limits, API integration, and a dedicated account manager. 🏢',
+            'practice': 'The Demo Account is an excellent starting point. You'll have $100,000 in virtual capital to practice risk-free and develop your strategy. 🎯',
+            'individual': 'An excellent choice. The Individual Account provides real-time market data, 24/7 support, and unrestricted market access. Perfect for your trading journey. 👤',
+            'business': 'A strategic choice. Business accounts unlock advanced tools, higher trading limits, and dedicated support tailored to institutional needs. 🏢',
+            'demo': 'A wise start. Practice with $100,000 virtual capital and access our complete suite of trading features risk-free. 🎯',
+            'features': 'All accounts include real-time market data, advanced charting, portfolio management, and our AI-powered trading assistant. 🤖',
+            'help': 'I can assist with account selection, explain features, or answer questions about trading. What interests you?',
+            'default': 'I can guide you through account selection. Try asking about "beginner", "professional", "demo", or "features". 💡'
+        };
+
+        // Chatbot toggle
+        function toggleChatbot() {
+            chatbotActive = !chatbotActive;
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            if (chatbotActive) {
+                chatbotWindow.classList.add('active');
+            } else {
+                chatbotWindow.classList.remove('active');
+            }
+        }
+
+        // Handle chat input
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // Send chat message
+        function sendChatMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatbotMessages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+
+            input.value = '';
+
+            // Get AI response
+            const lowerMsg = message.toLowerCase();
+            let response = aiResponses['default'];
+            
+            for (let key in aiResponses) {
+                if (lowerMsg.includes(key)) {
+                    response = aiResponses[key];
+                    break;
+                }
+            }
+
+            // Add bot response with delay
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot';
+                botMsg.innerHTML = response.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                messagesDiv.appendChild(botMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Update account selection with enhanced features
+        function selectAccount(event) {
+            const option = event.currentTarget;
+            const accountType = option.dataset.type;
+
+            // Remove selected class from all options
+            document.querySelectorAll('.account-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selected class to clicked option
+            option.classList.add('selected');
+            selectedAccountType = accountType;
+
+            // Enable continue button
+            document.getElementById('continueBtn').disabled = false;
+
+            // Show AI recommendation in chatbot
+            const messagesDiv = document.getElementById('chatbotMessages');
+            const aiMsg = document.createElement('div');
+            aiMsg.className = 'message bot';
+            const typeText = accountType.charAt(0).toUpperCase() + accountType.slice(1);
+            aiMsg.innerHTML = `Excellent. The <strong>${typeText} Account</strong> is an outstanding choice. Click <strong>Continue</strong> to proceed with setup. ✨`;
+            messagesDiv.appendChild(aiMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Animate the selection
+            option.style.animation = 'pulse 0.6s ease';
+        }
+
+        // Original account selection (keeping for backward compatibility)
+        document.querySelectorAll('.account-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Already handled by selectAccount function
+            });
+        });
+
+        function continueToNext() {
+            if (selectedAccountType) {
+                localStorage.setItem('selectedAccountType', selectedAccountType);
+                window.location.href = 'step5.html';
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'broker.html';
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.account-option');
+            options.forEach((option, index) => {
+                setTimeout(() => {
+                    option.style.opacity = '1';
+                    option.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+
+            // Update ticker prices in real-time
+            updateTickerPrices();
+            setInterval(updateTickerPrices, 3000);
+
+            // AI greeting based on time
+            greetUser();
+        });
+
+        // Update ticker with profitable prices
+        function updateTickerPrices() {
+            const tickerItems = document.querySelectorAll('.ticker-item');
+            tickerItems.forEach(item => {
+                const priceEl = item.querySelector('.ticker-price');
+                const changeEl = item.querySelector('.ticker-change');
+                
+                const currentPrice = parseFloat(priceEl.textContent.replace('$', '').replace(',', ''));
+                const profitGain = 0.001 + Math.random() * 0.002; // 0.1% to 0.3% gain
+                const newPrice = currentPrice * (1 + profitGain);
+                const gain = ((newPrice - currentPrice) / currentPrice * 100);
+
+                priceEl.textContent = `$${newPrice.toFixed(2)}`;
+                changeEl.textContent = `+${gain.toFixed(2)}%`;
+            });
+        }
+
+        // AI greeting based on time
+        function greetUser() {
+            const hour = new Date().getHours();
+            let greeting = 'Welcome! 🌅';
+            if (hour >= 12 && hour < 18) greeting = 'Good afternoon! ☀️';
+            if (hour >= 18) greeting = 'Good evening! 🌙';
+
+            const recBadge = document.getElementById('recBadge');
+            recBadge.innerHTML = `${greeting} AI Recommended`;
+        }
+
+        // Initial styles for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            .account-option {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            @keyframes subtleFloat {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
